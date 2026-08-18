@@ -1,0 +1,55 @@
+{
+  "name": "argus",
+  "version": "1.0.0",
+  "description": "ISO 27001 compliance monitoring tool",
+  "main": "dist/main/main.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && tsc -p tsconfig.preload.json && npm run copy-assets",
+    "copy-assets": "node -e \"const fs=require('fs'); fs.cpSync('src/renderer', 'dist/renderer', {recursive: true, filter: (src) => !src.endsWith('.ts')})\"",
+    "start": "npm run build && electron .",
+    "lint": "eslint src && stylelint \"src/**/*.css\" && htmlhint \"src/**/*.html\"",
+    "format": "prettier --write .",
+    "prepare": "husky"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thesynapseforge/argus.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/thesynapseforge/argus/issues"
+  },
+  "homepage": "https://github.com/thesynapseforge/argus#readme",
+  "lint-staged": {
+    "*.ts": [
+      "eslint --fix"
+    ],
+    "*.css": [
+      "stylelint --fix"
+    ],
+    "*.html": [
+      "htmlhint"
+    ],
+    "*.{ts,css,html,json,md}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.13.3",
+    "electron": "^43.4.0",
+    "eslint": "^10.8.1",
+    "eslint-config-prettier": "^10.1.8",
+    "htmlhint": "^1.9.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.3.0",
+    "prettier": "^3.9.6",
+    "stylelint": "^17.14.1",
+    "stylelint-config-standard": "^40.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0"
+  }
+}
